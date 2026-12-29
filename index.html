@@ -68,6 +68,12 @@ html,body{margin:0;height:100%;background:#2B2620;font-family:Karla,system-ui,sa
 .mrow{display:flex;align-items:center;gap:8px;text-align:left;font-size:13.5px;padding:6px 2px;border-top:1px solid #E2D6C2}.mrow span{color:#B0562F;font-weight:700;width:14px}.mrow em{margin-left:auto;font-style:normal;font-weight:700;color:#8A7A63;white-space:nowrap}.mrow.ok span,.mrow.ok em{color:#5E8C7A}
 #app.runonly .hud,#app.runonly .btns,#app.runonly #mini,#app.runonly #talk,#app.runonly #q,#app.runonly #stick{display:none}
 #app.running #mgt{font-size:24px;line-height:1.05}#app.running #mgs{font-size:13.5px}
+#warn{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;padding:0 9%;pointer-events:none}
+#warn i{width:54px;height:54px;border-radius:50%;background:#B23A2E;color:#FFFDF8;font:700 34px/50px Fraunces,Georgia,serif;font-style:normal;text-align:center;border:3px solid #FFFDF8;box-shadow:0 4px 0 rgba(43,38,32,.35);opacity:0;transform:scale(.6);transition:opacity .12s,transform .12s}
+#warn i.on{opacity:1;transform:none}
+.stg{display:grid;gap:6px;margin:10px 0 6px}.stg button{display:flex;align-items:center;gap:10px;background:#FFFDF8;border:1px solid #E2D6C2;border-radius:12px;padding:7px 10px;font:inherit;color:#2B2620;text-align:left}
+.stg b{flex:none;width:28px;height:28px;border-radius:50%;background:#B0562F;color:#FFFDF8;font:700 15px/28px Fraunces,Georgia,serif;text-align:center}.stg span{flex:1;font-weight:700;font-size:14px}.stg small{display:block;font-weight:400;font-size:11px;color:#8A7A63}.stg em{font-style:normal;font-size:13px;color:#C77E3F}
+.stg button.lock{opacity:.55}.stg button.lock b{background:#8A7A63}
 #fade{position:absolute;inset:0;background:#2B2620;opacity:0;pointer-events:none;transition:opacity .55s}
 #fade.on{opacity:1}
 #load{position:absolute;inset:0;background:#F3EADD;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:Fraunces,Georgia,serif;color:#B0562F;font-size:24px;font-weight:700;transition:opacity .5s}
@@ -84,6 +90,7 @@ html,body{margin:0;height:100%;background:#2B2620;font-family:Karla,system-ui,sa
 <button id="snap">📸 Photo first!<i></i></button><div id="flash"></div>
 <button id="talk"></button><div id="toast"></div>
 <div id="dlg"><div id="dname"></div><div id="dtext"></div><div class="hint">tap to continue</div></div>
+<div id="warn"><i>!</i><i>!</i><i>!</i></div>
 <div id="card"><div class="cardin"><div id="cardbody"></div><button id="cardclose">Close</button></div></div>
 <div id="fade"></div>
 <div id="load">Nadoudahscapes<small id="loadt">Loading Cairo...</small></div>
