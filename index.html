@@ -63,6 +63,11 @@ html,body{margin:0;height:100%;background:#2B2620;font-family:Karla,system-ui,sa
 .two{display:flex;gap:10px;justify-content:center;margin-top:12px}.two button{flex:1;background:#FFFDF8;color:#2B2620;border:2px solid #2B2620;border-radius:999px;padding:10px 12px;font:700 14px Karla,sans-serif}.two button.pri{background:#B0562F;color:#FFFDF8;border-color:#B0562F}
 .link{display:block;margin:2px auto 0;background:none;border:0;color:#8A7A63;font:700 12px Karla,sans-serif;text-decoration:underline}
 #bigmap{display:block;width:100%;max-width:280px;margin:0 auto 8px;border-radius:14px;border:1px solid #E2D6C2}
+.cardin h2.big{font-size:44px;margin:0 0 4px}.kick{font:700 11px Karla,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8A7A63}
+.how{display:grid;gap:4px;background:#FFFDF8;border:1px solid #E2D6C2;border-radius:12px;padding:8px 10px;margin:6px 0 10px;font-size:13.5px;text-align:left}
+.mrow{display:flex;align-items:center;gap:8px;text-align:left;font-size:13.5px;padding:6px 2px;border-top:1px solid #E2D6C2}.mrow span{color:#B0562F;font-weight:700;width:14px}.mrow em{margin-left:auto;font-style:normal;font-weight:700;color:#8A7A63;white-space:nowrap}.mrow.ok span,.mrow.ok em{color:#5E8C7A}
+#app.runonly .hud,#app.runonly .btns,#app.runonly #mini,#app.runonly #talk,#app.runonly #q,#app.runonly #stick{display:none}
+#app.running #mgt{font-size:24px;line-height:1.05}#app.running #mgs{font-size:13.5px}
 #fade{position:absolute;inset:0;background:#2B2620;opacity:0;pointer-events:none;transition:opacity .55s}
 #fade.on{opacity:1}
 #load{position:absolute;inset:0;background:#F3EADD;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:Fraunces,Georgia,serif;color:#B0562F;font-size:24px;font-weight:700;transition:opacity .5s}
@@ -74,7 +79,7 @@ html,body{margin:0;height:100%;background:#2B2620;font-family:Karla,system-ui,sa
 <div class="hud"><div class="chip"><i class="jar"></i><b id="honey">0</b></div><div class="chip" id="next">Cairo</div></div>
 <canvas id="mini"></canvas><button id="q"><span id="fps">--</span> fps · <span id="qn"></span></button>
 <div id="stick"><div id="knob"></div></div>
-<div class="btns"><button id="bike">Bike</button></div>
+<div class="btns"><button id="runbtn">Bike run</button><button id="bike">Bike</button></div>
 <div id="mgh"><div><b id="mgt"></b><span id="mgs"></span></div><button id="mgp" aria-label="Pause">II</button></div>
 <button id="snap">📸 Photo first!<i></i></button><div id="flash"></div>
 <button id="talk"></button><div id="toast"></div>
