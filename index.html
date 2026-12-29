@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Nadoudahscapes - Cairo look test</title>
+<title>Nadoudahscapes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Karla:wght@500;700&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;height:100%;background:#2B2620;font-family:Karla,system-ui,sans-serif;color:#2B2620;overflow:hidden;overscroll-behavior:none}
@@ -14,21 +14,58 @@ html,body{margin:0;height:100%;background:#2B2620;font-family:Karla,system-ui,sa
 #q{pointer-events:auto;font:700 13px Karla,sans-serif;color:#2B2620}
 #stick{position:absolute;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(255,253,248,.06);border:1.5px solid rgba(255,253,248,.35);display:none;pointer-events:none}
 #knob{position:absolute;left:25px;top:25px;width:34px;height:34px;border-radius:50%;background:rgba(176,86,47,.4);border:1.5px solid rgba(255,253,248,.9)}
-#cheer{position:absolute;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));background:#B0562F;color:#FFFDF8;border:0;border-radius:999px;padding:11px 16px;font:700 14px Karla,sans-serif;box-shadow:0 3px 0 #7d3b1f}
+.jar{display:inline-block;width:11px;height:13px;border-radius:3px 3px 4px 4px;background:#E8A22C;border:2px solid #2B2620;margin-right:6px;vertical-align:-2px}
+.chip.sm{font-size:11px;padding:5px 9px;opacity:.85}
+#next{max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btns{position:absolute;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.btns button{background:#FFFDF8;color:#2B2620;border:2px solid #2B2620;border-radius:999px;padding:10px 16px;font:700 14px Karla,sans-serif;box-shadow:0 3px 0 rgba(43,38,32,.3)}
+.btns button.on{background:#B0562F;color:#FFFDF8;border-color:#B0562F}
+#talk{position:absolute;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;background:#B0562F;color:#FFFDF8;border:0;border-radius:999px;padding:12px 20px;font:700 15px Karla,sans-serif;box-shadow:0 4px 0 #7d3b1f;max-width:70%}
+#talk.on{display:block}
+#toast{position:absolute;left:50%;top:20%;transform:translateX(-50%);background:rgba(255,253,248,.95);border:2px solid #2B2620;border-radius:16px;padding:9px 16px;font:700 17px/1.25 Fraunces,Georgia,serif;color:#B0562F;pointer-events:none;opacity:0;transition:opacity .25s;width:max-content;max-width:84%;text-align:center}
+#toast.on{opacity:1}
+#dlg{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:#FFFDF8;border:2px solid #2B2620;border-radius:20px;padding:14px 16px 30px;box-shadow:0 5px 0 rgba(43,38,32,.3);opacity:0;pointer-events:none;transition:opacity .2s}
+#dlg.on{opacity:1;pointer-events:auto}
+#dname{font:700 15px Fraunces,Georgia,serif;color:#B0562F;margin-bottom:4px}
+#dlg[data-who="Poohah"] #dname{color:#8A5A2B}#dlg[data-who="Ahmadoudah"] #dname{color:#5E8C7A}
+#dtext{font-size:17px;line-height:1.35}
+#dlg .hint{position:absolute;right:16px;bottom:9px;font-size:11px;color:#8A7A63}
+#card{position:absolute;inset:0;background:rgba(43,38,32,.5);display:none;align-items:center;justify-content:center;padding:18px}
+#card.on{display:flex}
+.cardin{background:#F3EADD;border:2px solid #2B2620;border-radius:22px;padding:20px 18px 16px;max-width:360px;width:100%;max-height:86%;overflow:auto;box-shadow:0 6px 0 rgba(43,38,32,.3)}
+.cardin h2{font:700 26px/1.1 Fraunces,Georgia,serif;color:#B0562F;margin:4px 0 8px}
+.cardin p{margin:0 0 9px;font-size:15px;line-height:1.4}
+.cardin .sub{color:#8A7A63;font-size:13px}
+.stamp{display:inline-block;border:2px solid #B23A2E;color:#B23A2E;border-radius:8px;padding:3px 10px;font:700 12px Karla,sans-serif;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-2deg)}
+.recipe{font:600 17px/1.35 Fraunces,Georgia,serif;font-style:italic}
+.post{background:#FFFDF8;border:1px solid #E2D6C2;border-radius:12px;padding:12px 14px;margin:10px 0}
+.post .sig{font:700 17px Fraunces,Georgia,serif;color:#5E8C7A;text-align:right;margin:0}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #E2D6C2}
+.row .dot{width:26px;height:26px;border-radius:50%;background:#B0562F;color:#FFFDF8;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.row .dot.done{background:#5E8C7A}.row .nm{flex:1;font-weight:700;font-size:15px}.row em{color:#8A7A63;font-size:12px}
+.row button,#cardclose{background:#B0562F;color:#FFFDF8;border:0;border-radius:999px;padding:8px 16px;font:700 14px Karla,sans-serif}
+#cardclose{display:block;margin:12px auto 0;background:#2B2620}
+#fade{position:absolute;inset:0;background:#2B2620;opacity:0;pointer-events:none;transition:opacity .55s}
+#fade.on{opacity:1}
 #load{position:absolute;inset:0;background:#F3EADD;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:Fraunces,Georgia,serif;color:#B0562F;font-size:24px;font-weight:700;transition:opacity .5s}
 #load small{font:500 14px Karla,sans-serif;color:#8A7A63}
 #load.off{opacity:0;pointer-events:none}
-@media (max-height:620px){.hud,#cheer{zoom:.86}}
+@media (max-height:620px){.hud,.btns,#talk,#toast,#dlg,.cardin{zoom:.86}}
 </style></head><body>
 <div id="app"><canvas id="c"></canvas>
-<div class="hud"><div class="chip">Cairo <b>look test</b></div><div class="sp"></div><div class="chip" id="fps">-- fps</div><button class="chip" id="q">Quality: High</button></div>
+<div class="hud"><div class="chip"><i class="jar"></i><b id="honey">0</b></div><div class="chip" id="next">Cairo</div><div class="sp"></div><div class="chip sm" id="fps">-- fps</div><button class="chip sm" id="q">Quality</button></div>
 <div id="stick"><div id="knob"></div></div>
-<button id="cheer">Cheer</button>
+<div class="btns"><button id="mapbtn">Map</button><button id="bike">Bike</button></div>
+<button id="talk"></button><div id="toast"></div>
+<div id="dlg"><div id="dname"></div><div id="dtext"></div><div class="hint">tap to continue</div></div>
+<div id="card"><div class="cardin"><div id="cardbody"></div><button id="cardclose">Close</button></div></div>
+<div id="fade"></div>
 <div id="load">Nadoudahscapes<small id="loadt">Loading Cairo...</small></div>
 </div>
 <script src="assets-1.js"></script>
 <script src="assets-2.js"></script>
 <script src="assets-3.js"></script>
 <script src="assets-4.js"></script>
+<script src="assets-5.js"></script>
 <script src="game.js"></script>
 </body></html>
