@@ -45,17 +45,38 @@ html,body{margin:0;height:100%;background:#2B2620;font-family:Karla,system-ui,sa
 .row .dot.done{background:#5E8C7A}.row .nm{flex:1;font-weight:700;font-size:15px}.row em{color:#8A7A63;font-size:12px}
 .row button,#cardclose{background:#B0562F;color:#FFFDF8;border:0;border-radius:999px;padding:8px 16px;font:700 14px Karla,sans-serif}
 #cardclose{display:block;margin:12px auto 0;background:#2B2620}
+#mini{position:absolute;left:10px;top:calc(54px + env(safe-area-inset-top));width:74px;height:98px;border:2px solid #2B2620;border-radius:14px;box-shadow:0 3px 0 rgba(43,38,32,.3);background:#E9DDC6}
+#q{position:absolute;left:8px;bottom:calc(6px + env(safe-area-inset-bottom));background:rgba(255,253,248,.55);border:0;border-radius:999px;padding:3px 8px;font:700 10px Karla,sans-serif;color:#2B2620}
+#next{max-width:70%}
+#mgh{position:absolute;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));display:none;align-items:center;gap:8px}
+#mgh>div{flex:1;min-width:0;background:rgba(255,253,248,.94);border:2px solid #2B2620;border-radius:16px;padding:7px 12px;box-shadow:0 3px 0 rgba(43,38,32,.3)}
+#mgt{display:block;font:700 15px Fraunces,Georgia,serif;color:#B0562F}#mgs{display:block;font-size:12.5px;line-height:1.25}
+#mgp{flex:none;width:38px;height:38px;border-radius:50%;background:#FFFDF8;border:2px solid #2B2620;font:700 12px Karla,sans-serif;color:#2B2620}
+#app.mg #mgh{display:flex}#app.mg .hud,#app.mg .btns,#app.mg #talk,#app.mg #mini,#app.mg #q,#app.talking .btns,#app.talking #talk,#app.talking #mini{display:none}
+#talk.lock{background:#8A7A63;box-shadow:0 4px 0 #5d5243}
+#snap{position:absolute;left:50%;top:27%;transform:translateX(-50%);display:none;background:#FFFDF8;color:#2B2620;border:2px solid #2B2620;border-radius:18px;padding:14px 22px 18px;font:700 18px Fraunces,Georgia,serif;box-shadow:0 5px 0 rgba(43,38,32,.35);overflow:hidden;white-space:nowrap}
+#snap.on{display:block}#snap i{position:absolute;left:0;bottom:0;height:5px;width:100%;background:#B0562F;transform-origin:left}
+#snap.on i{animation:snapbar 2s linear forwards}@keyframes snapbar{to{transform:scaleX(0)}}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}#flash.on{opacity:.9;transition:none}
+.stars{font-size:34px;letter-spacing:4px;color:#C77E3F;text-align:center}.stars span{color:#E2D6C2}
+.cardin .gain{font:700 16px Fraunces,Georgia,serif;color:#5E8C7A;text-align:center}
+.two{display:flex;gap:10px;justify-content:center;margin-top:12px}.two button{flex:1;background:#FFFDF8;color:#2B2620;border:2px solid #2B2620;border-radius:999px;padding:10px 12px;font:700 14px Karla,sans-serif}.two button.pri{background:#B0562F;color:#FFFDF8;border-color:#B0562F}
+.link{display:block;margin:2px auto 0;background:none;border:0;color:#8A7A63;font:700 12px Karla,sans-serif;text-decoration:underline}
+#bigmap{display:block;width:100%;max-width:280px;margin:0 auto 8px;border-radius:14px;border:1px solid #E2D6C2}
 #fade{position:absolute;inset:0;background:#2B2620;opacity:0;pointer-events:none;transition:opacity .55s}
 #fade.on{opacity:1}
 #load{position:absolute;inset:0;background:#F3EADD;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:Fraunces,Georgia,serif;color:#B0562F;font-size:24px;font-weight:700;transition:opacity .5s}
 #load small{font:500 14px Karla,sans-serif;color:#8A7A63}
 #load.off{opacity:0;pointer-events:none}
-@media (max-height:620px){.hud,.btns,#talk,#toast,#dlg,.cardin{zoom:.86}}
+@media (max-height:620px){.hud,.btns,#talk,#toast,#dlg,.cardin,#mgh,#snap{zoom:.86}#mini{width:62px;height:82px;top:calc(48px + env(safe-area-inset-top))}}
 </style></head><body>
 <div id="app"><canvas id="c"></canvas>
-<div class="hud"><div class="chip"><i class="jar"></i><b id="honey">0</b></div><div class="chip" id="next">Cairo</div><div class="sp"></div><div class="chip sm" id="fps">-- fps</div><button class="chip sm" id="q">Quality</button></div>
+<div class="hud"><div class="chip"><i class="jar"></i><b id="honey">0</b></div><div class="chip" id="next">Cairo</div></div>
+<canvas id="mini"></canvas><button id="q"><span id="fps">--</span> fps · <span id="qn"></span></button>
 <div id="stick"><div id="knob"></div></div>
-<div class="btns"><button id="mapbtn">Map</button><button id="bike">Bike</button></div>
+<div class="btns"><button id="bike">Bike</button></div>
+<div id="mgh"><div><b id="mgt"></b><span id="mgs"></span></div><button id="mgp" aria-label="Pause">II</button></div>
+<button id="snap">📸 Photo first!<i></i></button><div id="flash"></div>
 <button id="talk"></button><div id="toast"></div>
 <div id="dlg"><div id="dname"></div><div id="dtext"></div><div class="hint">tap to continue</div></div>
 <div id="card"><div class="cardin"><div id="cardbody"></div><button id="cardclose">Close</button></div></div>
