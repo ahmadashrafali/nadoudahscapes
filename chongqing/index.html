@@ -26,6 +26,8 @@ html,body{margin:0;height:100%;background:#12131c;font-family:Karla,system-ui,sa
 #card p{margin:0 0 8px;font-size:14px;line-height:1.35}#card p.m{color:#8A7A63;font-size:12px}
 #card button{background:#2B2620;color:#FFFDF8;border:0;border-radius:999px;padding:10px 18px;font:700 14px Karla,sans-serif}
 #load{position:absolute;inset:0;background:#131a30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:9;transition:opacity .5s}#load.off{opacity:0;pointer-events:none}.lt{font:700 26px Fraunces,Georgia,serif;color:#F3EADD}.ls{font:700 12px Karla,sans-serif;color:#8A7A63}.lb{width:62%;height:10px;border-radius:999px;background:rgba(243,234,221,.15);overflow:hidden}#bar{height:100%;width:0;background:#C77E3F;border-radius:999px;transition:width .25s}
+.ingame .hud,.ingame #act,.ingame #hint,.ingame #stick{display:none!important}
+#card .lv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}#card .lvb{background:#FFFDF8;color:#2B2620;border:2px solid #2B2620;border-radius:14px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px}#card .lvb b{font:700 20px Fraunces,Georgia,serif;color:#B0562F}#card .lvb span{font-size:11px;color:#C77E3F;letter-spacing:1px}#card .lvb span s{color:#E2D6C2;text-decoration:none}#card .lvb.lock{opacity:.45}#card .lvb.lock span{color:#8A7A63;letter-spacing:0}
 </style></head><body>
 <div id="app"><canvas id="c"></canvas>
 <div class="hud"><div class="chip"><span class="jar"></span><b id="honey">0</b></div><div class="sp"></div><div class="chip sm">Chongqing</div></div>
