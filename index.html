@@ -53,7 +53,7 @@ button.link{display:block;margin:10px auto 0;background:none;border:0;color:#8A7
 </style></head><body>
 <div id="app"><div id="shade"></div>
 <div id="top"><span class="pill"><img id="i_pot" alt=""><span id="honey">0</span></span><span class="pill"><img id="i_star" alt=""><span id="stars">0</span></span><span class="sp"></span><button id="gear" aria-label="Settings"><img id="i_gear" alt=""></button></div>
-<div id="title"><small>NADOUDAHSCAPES</small><h1>Cairo</h1><div id="piece"><img id="i_scrap" alt=""><span id="piecet">Recipe piece 1 of 11</span></div></div>
+<div id="title"><small>NADOUDAHSCAPES</small><h1>Cairo</h1><div id="piece"><img id="i_scrap" alt=""><span id="piecet">Recipe pieces: 0 of 11</span></div></div>
 <div id="hero"><div class="stage" id="st_home"></div></div>
 <div id="cards">
 <button class="cardb" id="b_city" style="grid-column:1/-1;flex-direction:row;justify-content:center;gap:12px;background:#B0562F;color:#FFFDF8;min-height:0;padding:12px 14px"><img id="i_city" alt="" style="width:44px;height:44px"><div style="text-align:left"><b style="color:#FFFDF8">Explore Cairo</b><span style="color:#F3EADD">Walk, cycle, drive Rhino</span></div></button>
@@ -104,7 +104,7 @@ button.link{display:block;margin:10px auto 0;background:none;border:0;color:#8A7
   function paint() { var w0 = closet().wear, s = state(); dress($('st_home'), w0); $('honey').textContent = s.honey; $('stars').textContent = s.stars + '/' + s.starsMax;
     $('t_kitchen').textContent = s.level > KLEVELS ? 'All ' + KLEVELS + ' levels done' : 'Level ' + s.level; $('t_run').textContent = (s.stage > RSTAGES ? 'All stages done' : 'Stage ' + s.stage) + (s.best ? ' \u00b7 best ' + s.best + ' m' : '');
     $('t_story').textContent = s.piece ? 'The Tower \u2713' : s.kOk && s.rOk ? 'The Tower is waiting' : 'The Tower'; $('story_new').style.display = !s.piece && s.kOk && s.rOk ? '' : 'none';
-    $('piecet').textContent = s.piece ? 'Recipe piece 1 of 11 found' : 'Recipe piece 1 of 11'; $('piece').classList.toggle('done', s.piece); }
+    $('piecet').textContent = 'Recipe pieces: ' + (s.piece ? 1 : 0) + ' of 11'; $('piece').classList.toggle('done', s.piece); }
   $('b_city').onclick = function () { location.href = 'city/'; }; $('b_kitchen').onclick = function () { location.href = 'kitchen/'; }; $('b_run').onclick = function () { location.href = 'run/'; };
   $('b_story').onclick = function () { var s = state();
     if (!s.piece && s.kOk && s.rOk) { location.href = 'city/'; return; } if (s.piece) { if (!s.piece) { var h = s.home; h.pieces = h.pieces || {}; h.pieces.cairo = 1; put('nadoudah-home-v1', h); paint(); }
@@ -113,7 +113,7 @@ button.link{display:block;margin:10px auto 0;background:none;border:0;color:#8A7
     $('c_x').onclick = close; };
   Array.prototype.forEach.call(document.querySelectorAll('.rb.soon'), function (b) { b.onclick = function () { card('<div class="kick">Coming soon</div><p>' + b.dataset.soon + '</p><div class="two"><button class="b pri" id="c_x">Close</button></div>'); $('c_x').onclick = close; }; });
   $('gear').onclick = function () { card('<div class="kick">Settings</div><h2>Nadoudahscapes</h2><p>Sound and music switches are inside each game: on the Kitchen map and in the pause menus.</p><div class="two"><button class="b pri" id="c_x">Close</button></div><button class="link" id="c_reset">Erase all progress</button>'); $('c_x').onclick = close;
-    $('c_reset').onclick = function () { var b = $('c_reset'); if (b.dataset.sure) { ['nadoudah-m3-v1', 'nadoudah-run-v1', 'nadoudah-home-v1', 'nadoudah-cairo-v1'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } }); close(); paint(); } else { b.dataset.sure = 1; b.textContent = 'Tap again to erase everything'; } }; };
+    $('c_reset').onclick = function () { var b = $('c_reset'); if (b.dataset.sure) { ['nadoudah-m3-v1', 'nadoudah-run-v1', 'nadoudah-home-v1', 'nadoudah-cairo-v1', 'nadoudah-city-v1'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } }); close(); paint(); } else { b.dataset.sure = 1; b.textContent = 'Tap again to erase everything'; } }; };
   window.addEventListener('pageshow', paint); paint(); window.__home = { state: state, closet: closet, CAT: CAT };
 })();
 </script></body></html>
