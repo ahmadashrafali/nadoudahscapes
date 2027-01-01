@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#F3EADD"><title>Nadoudahscapes · Rooftops of Florence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Karla:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#2B2620;font-family:Karla,system-ui,sans-serif;color:#2B2620;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}
+#app{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;overflow:hidden;background:#F1C9A0}
+#app.turn{width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+#dark{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none;filter:blur(6px)}
+.hudp{position:absolute;left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));top:10px;display:flex;gap:8px;align-items:center;pointer-events:none}
+.pl{display:inline-flex;align-items:center;gap:5px;background:#FFFDF8;border:2px solid #B0562F;border-radius:999px;padding:2px 12px 2px 4px;font:700 17px Fraunces,Georgia,serif;box-shadow:0 3px 0 rgba(43,38,32,.22)}.pl img{width:26px;height:26px;object-fit:contain}
+#combs{display:inline-flex;gap:3px;padding:3px 8px}#combs img{width:24px;height:24px;object-fit:contain;filter:grayscale(1) opacity(.35)}#combs img.on{filter:none}
+#pw{display:none}#pw.on{display:inline-flex}
+.sp{flex:1}
+#pause{pointer-events:auto;width:40px;height:40px;border-radius:50%;background:#FFFDF8;border:2px solid #B0562F;font:700 15px Karla,sans-serif;color:#7d3b1f;box-shadow:0 3px 0 rgba(43,38,32,.22)}
+.pad{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));width:76px;height:76px;border-radius:50%;background:rgba(255,253,248,.32);border:2px solid rgba(255,253,248,.85);display:grid;place-items:center;box-shadow:0 3px 0 rgba(43,38,32,.18)}
+.pad svg{width:34px;height:34px;pointer-events:none}.pad.on{background:rgba(176,86,47,.55)}
+#bl{left:calc(18px + env(safe-area-inset-left))}#br{left:calc(108px + env(safe-area-inset-left))}#bj{right:calc(22px + env(safe-area-inset-right));width:92px;height:92px}
+#name{position:absolute;left:0;right:0;top:56px;text-align:center;font:700 24px Fraunces,Georgia,serif;color:#FFFDF8;text-shadow:0 2px 0 #7d3b1f,0 0 12px rgba(43,38,32,.5);opacity:0;transition:opacity .5s;pointer-events:none}#name.on{opacity:1}#name small{display:block;font:700 13px Karla,sans-serif;text-shadow:0 1px 2px #2B2620;margin-top:2px}
+#toast{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.8);background:#FFFDF8;border:2px solid #2B2620;border-radius:16px;padding:10px 18px;font:700 19px Fraunces,Georgia,serif;color:#B23A2E;box-shadow:0 5px 0 rgba(43,38,32,.3);opacity:0;transition:opacity .15s,transform .2s;pointer-events:none;text-align:center;max-width:80%}#toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#ov{position:absolute;inset:0;background:rgba(43,38,32,.55);display:none;align-items:center;justify-content:center;padding:12px;z-index:5}#ov.on{display:flex}
+.cardin{background:#F3EADD;border:2px solid #2B2620;border-radius:22px;padding:14px 18px 14px;width:100%;max-width:560px;max-height:96%;overflow:auto;box-shadow:0 6px 0 rgba(43,38,32,.3)}
+.cardin h2{font:700 26px/1.1 Fraunces,Georgia,serif;color:#B0562F;margin:2px 0 6px}.cardin p{margin:0 0 8px;font-size:15px;line-height:1.35}
+.kick{font:700 11px Karla,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8A7A63}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 10px}
+.lvb{background:#FFFDF8;border:2px solid #B0562F;border-radius:14px;padding:7px 8px;text-align:left;font:inherit;color:#2B2620;box-shadow:0 3px 0 rgba(43,38,32,.2)}.lvb b{display:block;font:700 15px/1.15 Fraunces,Georgia,serif;color:#5a2b17}.lvb span{font-size:14px;color:#C77E3F;letter-spacing:2px}.lvb span s{color:#E2D6C2;text-decoration:none}.lvb em{float:right;font-style:normal;font-size:12px;color:#8A7A63}
+.lvb.lock{opacity:.5;border-color:#8A7A63}
+.row{display:flex;gap:8px;margin-top:6px}.row button{flex:1}
+button.b{background:#FFFDF8;color:#2B2620;border:2px solid #2B2620;border-radius:999px;padding:10px 12px;font:700 15px Karla,sans-serif}button.b.pri{background:#B0562F;color:#FFFDF8;border-color:#B0562F;box-shadow:0 3px 0 #7d3b1f}
+.res{display:flex;gap:14px;align-items:center;margin:4px 0 6px}.res .st{font-size:38px;color:#C77E3F;letter-spacing:4px;line-height:1}.res .st s{color:#E2D6C2;text-decoration:none}
+.res ul{margin:0;padding:0;list-style:none;font-size:14.5px;line-height:1.5}.res li b{font-family:Fraunces,Georgia,serif;color:#B0562F}
+.need{font-size:13px;color:#8A7A63}
+#load{position:absolute;inset:0;background:#F3EADD;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:9;transition:opacity .4s}#load.off{opacity:0;pointer-events:none}.lt{font:700 28px Fraunces,Georgia,serif;color:#B0562F}.ls{font:700 13px Karla,sans-serif;color:#8A7A63}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="app"><canvas id="c"></canvas><canvas id="dark"></canvas>
+<div class="hudp"><span class="pl"><img id="i_jar" alt=""><span id="honey">0</span></span><span class="pl" id="combs"></span><span class="pl" id="pw"><img id="i_pw" alt=""><span id="pwt"></span></span><span class="sp"></span><button id="pause" aria-label="Pause">II</button></div>
+<div id="name"></div><div id="toast"></div>
+<div class="pad" id="bl"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="#7d3b1f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="pad" id="br"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="#7d3b1f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="pad" id="bj"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#7d3b1f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div id="ov"><div class="cardin" id="cardin"></div></div>
+<div id="load"><div class="lt">Rooftops of Florence</div><div class="ls">Turn your phone sideways</div></div></div>
+<script src="assets.js?v=01011710"></script>
+<script src="game.js?v=01011710"></script>
+</body></html>
