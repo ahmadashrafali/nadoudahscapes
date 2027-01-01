@@ -16,10 +16,11 @@ html,body{margin:0;height:100%;background:#2B2620;font-family:Karla,system-ui,sa
 .jar{display:inline-block;width:11px;height:13px;border-radius:3px 3px 4px 4px;background:#E8A22C;border:2px solid #2B2620;margin-right:6px;vertical-align:-2px}
 #stick{position:absolute;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(43,38,32,.12);border:1.5px solid rgba(255,253,248,.7);display:none;pointer-events:none}
 #knob{position:absolute;left:25px;top:25px;width:34px;height:34px;border-radius:50%;background:rgba(176,86,47,.6);border:1.5px solid rgba(255,253,248,.95)}
-#act{position:absolute;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;background:#B0562F;color:#FFFDF8;border:0;border-radius:999px;padding:13px 22px;font:700 15px Karla,sans-serif;box-shadow:0 4px 0 #7d3b1f;max-width:76%;white-space:nowrap}
+#act{position:absolute;left:50%;bottom:calc(156px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;background:#B0562F;color:#FFFDF8;border:0;border-radius:999px;padding:13px 22px;font:700 15px Karla,sans-serif;box-shadow:0 4px 0 #7d3b1f;max-width:76%;white-space:nowrap}
 #act.on{display:block}#act.dark{background:#4a3a66;box-shadow:0 4px 0 #2c2140}
 #guide{position:absolute;left:50%;top:46%;display:none;align-items:center;gap:6px;background:rgba(255,253,248,.93);border:1.5px solid #C77E3F;border-radius:999px;padding:5px 11px 5px 7px;font:700 11.5px Karla,sans-serif;color:#2B2620;pointer-events:none;box-shadow:0 2px 0 rgba(43,38,32,.25);white-space:nowrap;z-index:2}#guide i{font-style:normal;color:#B0562F;font:700 16px/1 system-ui,sans-serif;display:inline-block;width:14px;text-align:center}.ingame #guide{display:none!important}
-#hint{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;color:#FFFDF8;font-size:12px;font-weight:700;pointer-events:none;text-shadow:0 1px 3px rgba(43,38,32,.9)}
+#mini{position:absolute;left:10px;bottom:calc(22px + env(safe-area-inset-bottom));width:96px;height:120px;border:2px solid #2B2620;border-radius:14px;box-shadow:0 3px 0 rgba(43,38,32,.3);background:#C9A98A;z-index:1}.ingame #mini{display:none}@media (max-height:620px){#mini{width:78px;height:98px}}
+#hint{position:absolute;left:110px;right:10px;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;color:#FFFDF8;font-size:12px;font-weight:700;pointer-events:none;text-shadow:0 1px 3px rgba(43,38,32,.9)}
 #say{position:absolute;left:18px;right:18px;top:calc(64px + env(safe-area-inset-top));text-align:center;color:#FFFDF8;font:600 17px Fraunces,Georgia,serif;text-shadow:0 1px 6px #000;opacity:0;transition:opacity .5s;pointer-events:none}#say.on{opacity:1}
 #card{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-height:78%;overflow:auto;background:#FFFDF8;border:2px solid #2B2620;border-radius:20px;padding:14px 16px 16px;box-shadow:0 5px 0 rgba(43,38,32,.35);display:none;z-index:4}
 #card.on{display:block}
@@ -57,10 +58,11 @@ button.chip{font-family:Karla,system-ui,sans-serif;color:#B0562F;border-color:#C
 <div id="load"><div class="lt">Arriving in Florence</div><div class="lb"><div id="bar"></div></div><div class="ls">September, golden hour. Bringing the city in, one building at a time</div></div>
 <div id="stick"><div id="knob"></div></div>
 <div id="guide"><i>↑</i><span></span></div>
+<canvas id="mini"></canvas>
 <button id="act"></button>
 <div id="hint">Drag anywhere to walk</div>
 <div id="card"></div>
 <div id="map"></div>
 </div>
-<script>window.FLV='01012246';</script><script src="../chongqing/assets.js?v=01011624"></script><script src="game.js?v=01012246"></script>
+<script>window.FLV='01012316';</script><script src="../chongqing/assets.js?v=01011624"></script><script src="game.js?v=01012316"></script>
 </body></html>

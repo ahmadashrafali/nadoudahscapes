@@ -20,7 +20,7 @@ html,body{margin:0;height:100%;background:#2B2620;font-family:Karla,system-ui,sa
 .btns{position:absolute;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
 .btns button{background:#FFFDF8;color:#2B2620;border:2px solid #2B2620;border-radius:999px;padding:10px 16px;font:700 14px Karla,sans-serif;box-shadow:0 3px 0 rgba(43,38,32,.3)}
 .btns button.on{background:#B0562F;color:#FFFDF8;border-color:#B0562F}
-#talk{position:absolute;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;background:#B0562F;color:#FFFDF8;border:0;border-radius:999px;padding:12px 20px;font:700 15px Karla,sans-serif;box-shadow:0 4px 0 #7d3b1f;max-width:70%}
+#talk{position:absolute;left:50%;bottom:calc(162px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;background:#B0562F;color:#FFFDF8;border:0;border-radius:999px;padding:12px 20px;font:700 15px Karla,sans-serif;box-shadow:0 4px 0 #7d3b1f;max-width:70%}
 #talk.on{display:block}
 #toast{position:absolute;left:50%;top:20%;transform:translateX(-50%);background:rgba(255,253,248,.95);border:2px solid #2B2620;border-radius:16px;padding:9px 16px;font:700 17px/1.25 Fraunces,Georgia,serif;color:#B0562F;pointer-events:none;opacity:0;transition:opacity .25s;width:max-content;max-width:84%;text-align:center}
 #toast.on{opacity:1}
@@ -45,7 +45,7 @@ html,body{margin:0;height:100%;background:#2B2620;font-family:Karla,system-ui,sa
 .row .dot.done{background:#5E8C7A}.row .nm{flex:1;font-weight:700;font-size:15px}.row em{color:#8A7A63;font-size:12px}
 .row button,#cardclose{background:#B0562F;color:#FFFDF8;border:0;border-radius:999px;padding:8px 16px;font:700 14px Karla,sans-serif}
 #cardclose{display:block;margin:12px auto 0;background:#2B2620}
-#mini{position:absolute;left:10px;top:calc(54px + env(safe-area-inset-top));width:74px;height:98px;border:2px solid #2B2620;border-radius:14px;box-shadow:0 3px 0 rgba(43,38,32,.3);background:#E9DDC6}
+#mini{position:absolute;left:10px;bottom:calc(34px + env(safe-area-inset-bottom));width:90px;height:116px;border:2px solid #2B2620;border-radius:14px;box-shadow:0 3px 0 rgba(43,38,32,.3);background:#E9DDC6}
 #q{position:absolute;left:8px;bottom:calc(6px + env(safe-area-inset-bottom));background:rgba(255,253,248,.55);border:0;border-radius:999px;padding:3px 8px;font:700 10px Karla,sans-serif;color:#2B2620}
 #next{max-width:70%}
 #mgh{position:absolute;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));display:none;align-items:center;gap:8px}
@@ -79,7 +79,7 @@ html,body{margin:0;height:100%;background:#2B2620;font-family:Karla,system-ui,sa
 #load{position:absolute;inset:0;background:#F3EADD;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:Fraunces,Georgia,serif;color:#B0562F;font-size:24px;font-weight:700;transition:opacity .5s}
 #load small{font:500 14px Karla,sans-serif;color:#8A7A63}
 #load.off{opacity:0;pointer-events:none}
-@media (max-height:620px){.hud,.btns,#talk,#toast,#dlg,.cardin,#mgh,#snap{zoom:.86}#mini{width:62px;height:82px;top:calc(48px + env(safe-area-inset-top))}}
+@media (max-height:620px){.hud,.btns,#talk,#toast,#dlg,.cardin,#mgh,#snap{zoom:.86}#mini{width:74px;height:96px}}
 </style></head><body>
 <div id="app"><canvas id="c"></canvas>
 <div class="hud"><div class="chip"><i class="jar"></i><b id="honey">0</b></div><div class="chip" id="next">Cairo</div></div>
@@ -101,5 +101,5 @@ html,body{margin:0;height:100%;background:#2B2620;font-family:Karla,system-ui,sa
 <script src="../assets-3.js"></script>
 <script src="../assets-4.js"></script>
 <script src="../assets-5.js"></script>
-<script src="../game.js?v=01011711"></script>
+<script src="../game.js?v=01012327"></script>
 </body></html>
