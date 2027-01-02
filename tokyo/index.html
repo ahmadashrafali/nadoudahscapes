@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Nadoudahscapes · Tokyo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Karla:wght@500;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#2B2620;font-family:Karla,system-ui,sans-serif;color:#2B2620;overflow:hidden;overscroll-behavior:none}
+#app{position:relative;height:100%;max-width:480px;margin:0 auto;background:#e7c79c;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 58%,rgba(90,45,15,.28) 100%)}
+.hud{position:absolute;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));display:flex;gap:6px;align-items:center;pointer-events:none}
+.chip{background:rgba(255,253,248,.95);border:1px solid #E2D6C2;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px;box-shadow:0 2px 0 rgba(43,38,32,.25)}
+.chip b{font-family:Fraunces,Georgia,serif;color:#B0562F}
+.chip.sm{font-size:11px;padding:9px 13px;color:#8A7A63;text-decoration:none;pointer-events:auto}
+.sp{flex:1}
+.jar{display:inline-block;width:11px;height:13px;border-radius:3px 3px 4px 4px;background:#E8A22C;border:2px solid #2B2620;margin-right:6px;vertical-align:-2px}
+#stick{position:absolute;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(43,38,32,.12);border:1.5px solid rgba(255,253,248,.7);display:none;pointer-events:none}
+#knob{position:absolute;left:25px;top:25px;width:34px;height:34px;border-radius:50%;background:rgba(176,86,47,.6);border:1.5px solid rgba(255,253,248,.95)}
+#act{position:absolute;left:50%;bottom:calc(156px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;background:#B0562F;color:#FFFDF8;border:0;border-radius:999px;padding:13px 22px;font:700 15px Karla,sans-serif;box-shadow:0 4px 0 #7d3b1f;max-width:76%;white-space:nowrap}
+#act.on{display:block}#act.dark{background:#4a3a66;box-shadow:0 4px 0 #2c2140}
+#guide{position:absolute;left:50%;top:46%;display:none;align-items:center;gap:6px;background:rgba(255,253,248,.93);border:1.5px solid #C77E3F;border-radius:999px;padding:5px 11px 5px 7px;font:700 11.5px Karla,sans-serif;color:#2B2620;pointer-events:none;box-shadow:0 2px 0 rgba(43,38,32,.25);white-space:nowrap;z-index:2}#guide i{font-style:normal;color:#B0562F;font:700 16px/1 system-ui,sans-serif;display:inline-block;width:14px;text-align:center}.ingame #guide{display:none!important}
+#mini{position:absolute;left:10px;bottom:calc(22px + env(safe-area-inset-bottom));width:96px;height:120px;border:2px solid #2B2620;border-radius:14px;box-shadow:0 3px 0 rgba(43,38,32,.3);background:#C9A98A;z-index:1}.ingame #mini{display:none}@media (max-height:620px){#mini{width:78px;height:98px}}
+#hint{position:absolute;left:110px;right:10px;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;color:#FFFDF8;font-size:12px;font-weight:700;pointer-events:none;text-shadow:0 1px 3px rgba(43,38,32,.9)}
+#say{position:absolute;left:18px;right:18px;top:calc(64px + env(safe-area-inset-top));text-align:center;color:#FFFDF8;font:600 17px Fraunces,Georgia,serif;text-shadow:0 1px 6px #000;opacity:0;transition:opacity .5s;pointer-events:none}#say.on{opacity:1}
+#card{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-height:78%;overflow:auto;background:#FFFDF8;border:2px solid #2B2620;border-radius:20px;padding:14px 16px 16px;box-shadow:0 5px 0 rgba(43,38,32,.35);display:none;z-index:4}
+#card.on{display:block}
+#card .k{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5E8C7A}#card .k.dark{color:#6a4f9a}#card .k.call{color:#B23A2E}
+#card h2{font:700 22px Fraunces,Georgia,serif;color:#B0562F;margin:2px 0 6px}
+#card p{margin:0 0 8px;font-size:14px;line-height:1.4}#card p.m{color:#8A7A63;font-size:12.5px}#card p.c{color:#8A7A63;font-style:italic}
+#card p.recipe{font:600 17px/1.35 Fraunces,Georgia,serif;color:#2B2620;background:#F3EADD;border:1px dashed #C77E3F;border-radius:12px;padding:12px 14px;transform:rotate(-1deg)}
+#card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#card button{background:#2B2620;color:#FFFDF8;border:0;border-radius:999px;padding:11px 20px;font:700 14px Karla,sans-serif}#card button.alt{background:#FFFDF8;color:#2B2620;box-shadow:inset 0 0 0 2px #2B2620}
+#card .stars{color:#C77E3F;font-weight:700}
+#card ul.need{list-style:none;margin:4px 0 6px;padding:0;font-size:13.5px}#card ul.need li{padding:5px 0;border-bottom:1px solid #E2D6C2;color:#8A7A63}#card ul.need li.ok{color:#5E8C7A;font-weight:700}#card ul.need em{font-style:normal;font-size:11.5px;color:#8A7A63;font-weight:500}#card ul.need em:before{content:'· '}
+button.chip{font-family:Karla,system-ui,sans-serif;color:#B0562F;border-color:#C77E3F}
+#map{position:absolute;inset:0;background:#F3EADD;z-index:6;display:none;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));box-sizing:border-box;overflow:auto}#map.on{display:flex}
+#map .mh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px}#map .k{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5E8C7A}#map h2{font:700 24px Fraunces,Georgia,serif;color:#B0562F;margin:0}
+#map button#m_x,#map #m_go{background:#2B2620;color:#FFFDF8;border:0;border-radius:999px;padding:9px 16px;font:700 13px Karla,sans-serif}#map #m_go{padding:5px 12px;margin-left:6px}
+#map .mw{position:relative;border:2px solid #2B2620;border-radius:14px;overflow:hidden;box-shadow:0 4px 0 rgba(43,38,32,.3);flex:0 0 auto;align-self:center;height:min(68vh,calc(92vw*1.484));max-height:680px;aspect-ratio:252/374}#map .mw img{display:block;width:100%;height:100%;filter:saturate(.9) sepia(.12)}
+#map .pin{position:absolute;transform:translate(-50%,-14px);background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;font-family:Karla,system-ui,sans-serif;color:#2B2620}
+#map .pin i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#FFFDF8;border:3px solid #C77E3F;color:#B0562F;font:700 13px/26px Fraunces,Georgia,serif;text-align:center;box-shadow:0 2px 0 rgba(43,38,32,.45)}
+#map .pin.done i{background:#C77E3F;color:#FFFDF8}#map .pin.fin i{border-color:#B23A2E;color:#B23A2E}#map .pin.fin.done i{background:#5E8C7A;border-color:#5E8C7A;color:#FFFDF8}
+#map .pin b{margin-top:2px;background:rgba(255,253,248,.93);border-radius:6px;padding:1px 5px;font-size:10.5px;white-space:nowrap}#map .pin em{font-style:normal;font-size:9.5px;font-weight:700;color:#8A5A2B;background:rgba(255,253,248,.85);border-radius:5px;padding:0 4px;margin-top:1px}
+#map .pin.tale i{width:18px;height:18px;line-height:18px;font-size:10px;border-color:#6a4f9a;color:#6a4f9a;border-width:2px}#map .pin.tale.done i{background:#6a4f9a;color:#FFFDF8}#map .pin.tale b{font-size:9px;color:#4a3a66;display:none}#map .pin.tale.sel b{display:block}#map .pin.tale{transform:translate(-50%,-10px)}
+#map .pin.sel i{outline:3px solid #2B2620;outline-offset:2px}
+#map .lm{position:absolute;transform:translate(-50%,-50%);font:italic 600 10px Fraunces,Georgia,serif;color:#FFFDF8;text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.6);pointer-events:none;white-space:nowrap}
+#map .you{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#B23A2E;border:3px solid #FFFDF8;box-shadow:0 0 0 2px #B23A2E;animation:you 1.4s ease-in-out infinite;pointer-events:none}@keyframes you{50%{box-shadow:0 0 0 7px rgba(178,58,46,.25)}}
+#map .ml{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:10px;font-size:12px;color:#2B2620}#map .ml b{color:#B0562F}#map .d{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}#map .d.g{background:#C77E3F}#map .d.p{background:#6a4f9a}#map .d.y{background:#B23A2E}
+#map .mt{text-align:center;color:#8A7A63;font-size:12.5px;margin-top:8px;line-height:1.5}#map .mt b{color:#2B2620}
+.ingame #b_map{display:none}@media (prefers-reduced-motion:reduce){#map .you{animation:none}}
+#load{position:absolute;inset:0;background:#F3EADD;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:9;transition:opacity .5s}#load.off{opacity:0;pointer-events:none}.lt{font:700 26px Fraunces,Georgia,serif;color:#B0562F}.ls{font:700 12px Karla,sans-serif;color:#8A7A63}.lb{width:62%;height:10px;border-radius:999px;background:#E2D6C2;overflow:hidden}#bar{height:100%;width:0;background:#C77E3F;border-radius:999px;transition:width .25s}
+.ingame .hud,.ingame #act,.ingame #hint,.ingame #stick{display:none!important}
+@media (prefers-reduced-motion:reduce){#say,#load{transition:none}}
+</style></head><body>
+<div id="app"><canvas id="c"></canvas><div id="vig"></div>
+<div class="hud"><div class="chip"><span class="jar"></span><b id="honey">0</b></div><div class="sp"></div><button class="chip sm" id="b_map">Map</button><a class="chip sm" href="../">‹ Home</a></div>
+<div id="say"></div>
+<div id="load"><div class="lt">Arriving in Tokyo</div><div class="lb"><div id="bar"></div></div><div class="ls">New Year&rsquo;s Eve. Switching the city on, one sign at a time</div></div>
+<div id="stick"><div id="knob"></div></div>
+<div id="guide"><i>↑</i><span></span></div>
+<canvas id="mini"></canvas>
+<button id="act"></button>
+<div id="hint">Drag anywhere to walk</div>
+<div id="card"></div>
+<div id="map"></div>
+</div>
+<script>window.FLV='01020203';</script><script src="../chongqing/assets.js?v=01011624"></script><script src="game.js?v=01020203"></script>
+</body></html>
